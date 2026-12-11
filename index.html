@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>VÉRON — Beyond the Ordinary</title>
+<style>
+:root{--bg:#080808;--panel:#111;--panel2:#171717;--silver:#c8c8c8;--muted:#8b8b8b;--line:#303030;--white:#f5f5f5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;border-bottom:1px solid var(--line);position:sticky;top:0;background:#080808ed;backdrop-filter:blur(12px);z-index:5}
+.brand{font-family:Georgia,serif;font-size:28px;letter-spacing:7px;color:#eee;text-decoration:none}.brand small{display:block;text-align:center;font:9px Arial;letter-spacing:5px;color:#aaa;margin-top:4px}
+nav{display:flex;gap:28px}nav a,.header-actions button{color:#ddd;text-decoration:none;background:none;border:0;font-size:12px;letter-spacing:1.5px}
+.header-actions{display:flex;gap:18px;align-items:center}.pill{border:1px solid #777!important;padding:11px 16px!important}
+.hero{min-height:510px;padding:90px 8vw;display:flex;align-items:center;background:linear-gradient(90deg,#050505 0%,#090909e8 48%,#09090955),radial-gradient(ellipse at 75% 35%,#555 0,#202020 25%,#080808 65%)}
+.hero-inner{max-width:650px}.eyebrow{letter-spacing:5px;color:#aaa;font-size:11px}.hero h1{font:clamp(44px,8vw,88px) Georgia,serif;letter-spacing:5px;margin:22px 0 12px}.hero p{color:#bbb;letter-spacing:2px;font-size:13px;line-height:1.8}.cta{background:linear-gradient(135deg,#eee,#999);border:0;color:#080808;padding:15px 24px;letter-spacing:2px;font-weight:bold;margin-top:22px}
+.section{padding:65px 6vw}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:28px}.section h2{font:30px Georgia,serif;letter-spacing:3px;margin:0}.sub{color:var(--muted);font-size:11px;letter-spacing:2px;margin-top:9px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.product{background:var(--panel);border:1px solid #242424}.product-art{height:270px;background:linear-gradient(145deg,#242424,#090909);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}.product-art:before{content:"V";font:150px Georgia,serif;color:#bdbdbd22;position:absolute}.product-art span{font:12px Arial;letter-spacing:4px;color:#aaa;z-index:1}.product-info{padding:17px}.product-info h3{font:17px Georgia,serif;letter-spacing:1px;margin:0 0 8px}.product-info p{color:#999;font-size:12px;margin:0 0 12px}.price{color:#eee;font-size:13px;letter-spacing:1px}.product-info button{width:100%;margin-top:15px;padding:12px;background:transparent;border:1px solid #777;color:#eee;letter-spacing:1.5px;font-size:10px}
+.values{border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:25px 5vw;text-align:center;gap:10px}.values b{font:12px Georgia,serif;letter-spacing:2px}.values small{display:block;color:#888;font-size:9px;letter-spacing:1px;margin-top:8px}
+footer{padding:38px 6vw;color:#888;text-align:center;font-size:10px;letter-spacing:3px;line-height:2.2}.drawer{position:fixed;inset:0;background:#0009;display:none;z-index:10}.drawer.open{display:block}.drawer-panel{position:absolute;right:0;top:0;height:100%;width:min(430px,100%);background:#101010;padding:28px;overflow:auto;border-left:1px solid #444}.drawer-top{display:flex;justify-content:space-between;align-items:center}.drawer h2{font:24px Georgia,serif;letter-spacing:3px}.close{background:none;border:0;color:#fff;font-size:26px}.cart-row{padding:18px 0;border-bottom:1px solid #333;display:flex;justify-content:space-between;gap:12px}.cart-row small{display:block;color:#999;margin-top:6px}.checkout{width:100%;padding:15px;background:#ddd;border:0;margin-top:18px;letter-spacing:2px}
+.admin{display:none;padding:45px 6vw;min-height:70vh}.admin.active{display:block}.admin input,.admin select{background:#181818;color:#fff;border:1px solid #444;padding:12px;margin:6px 6px 6px 0}.admin button{padding:12px 16px;background:#ddd;border:0}.admin-list{margin-top:22px}.admin-item{padding:12px;border-bottom:1px solid #333;display:flex;justify-content:space-between}
+@media(max-width:850px){nav{display:none}.grid{grid-template-columns:repeat(2,1fr)}.product-art{height:220px}.values{grid-template-columns:repeat(2,1fr);row-gap:22px}.hero{min-height:430px;padding:65px 7vw}}
+@media(max-width:480px){header{padding:0 5vw}.brand{font-size:22px}.header-actions{gap:8px}.header-actions button{font-size:10px;padding:8px!important}.grid{gap:10px}.product-art{height:180px}.product-info{padding:12px}.section{padding:45px 5vw}}
+</style>
+</head>
+<body>
+<header>
+<a class="brand" href="#" onclick="showStore()">VÉRON<small>ECESL</small></a>
+<nav><a href="#collection">COLLECTION</a><a href="#story">OUR STORY</a><a href="#contact">CONTACT</a></nav>
+<div class="header-actions"><button onclick="toggleCart()">BAG (<span id="cartCount">0</span>)</button><button class="pill" onclick="showAdmin()">ADMIN</button></div>
+</header>
+<main id="store">
+<section class="hero">
+<div class="hero-inner"><div class="eyebrow">VÉRON / ECESL</div><h1>BEYOND THE<br>ORDINARY.</h1><p>PREMIUM FASHION. TIMELESS STYLE.<br>A NEW STANDARD IN EVERYDAY ELEGANCE.</p><button class="cta" onclick="document.getElementById('collection').scrollIntoView({behavior:'smooth'})">EXPLORE COLLECTION</button></div>
+</section>
+<div class="values"><div><b>EXCELLENCE</b><small>01 / QUALITY</small></div><div><b>CONFIDENCE</b><small>02 / CHARACTER</small></div><div><b>ELEGANCE</b><small>03 / DESIGN</small></div><div><b>STRENGTH</b><small>04 / IDENTITY</small></div><div><b>LUXURY</b><small>05 / EXPERIENCE</small></div></div>
+<section class="section" id="collection"><div class="section-head"><div><h2>THE COLLECTION</h2><div class="sub">CURATED PIECES. DISTINCTIVE PRESENCE.</div></div><div class="sub">VÉRON / 001</div></div><div class="grid" id="products"></div></section>
+<section class="section" id="story" style="border-top:1px solid #292929;text-align:center"><div class="eyebrow">THE VÉRON STANDARD</div><h2 style="font:36px Georgia,serif;letter-spacing:4px;margin:18px 0">MORE THAN JUST CLOTHES.</h2><p style="max-width:620px;margin:auto;color:#999;line-height:2;font-size:13px">VÉRON is built around a simple idea: everyday pieces should carry intention, confidence, and timeless character. Beyond the ordinary.</p></section>
+</main>
+<section class="admin" id="admin"><div class="eyebrow">VÉRON / CONTROL CENTER</div><h2 style="font:34px Georgia,serif">STORE MANAGEMENT</h2><p style="color:#999">Prototype admin panel — products are saved in this browser only.</p><h3>Add a product</h3><input id="pname" placeholder="Product name"><input id="pprice" type="number" placeholder="Price (EGP)"><select id="psize"><option>XS–XL</option><option>S–XXL</option><option>One size</option></select><button onclick="addProduct()">ADD PRODUCT</button><div class="admin-list" id="adminList"></div><button style="margin-top:25px" onclick="showStore()">BACK TO STORE</button></section>
+<footer id="contact">VÉRON® — BEYOND THE ORDINARY<br>EXCELLENCE · CONFIDENCE · ELEGANCE · STRENGTH · LUXURY<br><span style="color:#555">DEMO STOREFRONT / NOT YET CONNECTED TO LIVE PAYMENTS OR SHIPPING</span></footer>
+<div class="drawer" id="cart"><div class="drawer-panel"><div class="drawer-top"><h2>YOUR BAG</h2><button class="close" onclick="toggleCart()">×</button></div><div id="cartItems"></div><p id="cartTotal" style="text-align:right;color:#ccc"></p><button class="checkout" onclick="alert('Checkout is a demo. Payment gateway and order backend must be connected before launch.')">CONTINUE TO CHECKOUT</button></div></div>
+<script>
+const defaults=[
+ {id:1,name:"VÉRON SIGNATURE TEE",price:850,size:"S–XXL"},
+ {id:2,name:"VÉRON ESSENTIAL HOODIE",price:1650,size:"S–XXL"},
+ {id:3,name:"VÉRON ICON SWEATSHIRT",price:1450,size:"S–XXL"},
+ {id:4,name:"VÉRON CLASSIC POLO",price:1100,size:"S–XXL"}
+];
+let products=JSON.parse(localStorage.getItem("veron_products")||"null")||defaults;
+let cart=[];
+function money(n){return new Intl.NumberFormat("en-EG").format(n)+" EGP"}
+function renderProducts(){document.getElementById("products").innerHTML=products.map(p=>`<article class="product"><div class="product-art"><span>VÉRON / ECESL</span></div><div class="product-info"><h3>${safe(p.name)}</h3><p>Available sizes: ${safe(p.size)}</p><div class="price">${money(p.price)}</div><button onclick="addCart(${p.id})">ADD TO BAG</button></div></article>`).join("")||"<p>No products added yet.</p>";renderAdmin()}
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function addCart(id){let p=products.find(x=>x.id===id);if(!p)return;cart.push(p);document.getElementById("cartCount").textContent=cart.length}
+function toggleCart(){document.getElementById("cart").classList.toggle("open");document.getElementById("cartItems").innerHTML=cart.map((p,i)=>`<div class="cart-row"><div>${safe(p.name)}<small>${money(p.price)}</small></div><button onclick="removeCart(${i})">REMOVE</button></div>`).join("")||"<p style='color:#999'>Your bag is empty.</p>";document.getElementById("cartTotal").textContent=cart.length?"TOTAL: "+money(cart.reduce((s,p)=>s+p.price,0)):""}
+function removeCart(i){cart.splice(i,1);document.getElementById("cartCount").textContent=cart.length;toggleCart();toggleCart()}
+function showAdmin(){document.getElementById("store").style.display="none";document.getElementById("admin").classList.add("active");renderAdmin()}
+function showStore(){document.getElementById("store").style.display="block";document.getElementById("admin").classList.remove("active")}
+function addProduct(){let name=document.getElementById("pname").value.trim(),price=Number(document.getElementById("pprice").value),size=document.getElementById("psize").value;if(!name||price<=0){alert("Enter a product name and a valid price.");return}products.push({id:Date.now(),name,price,size});localStorage.setItem("veron_products",JSON.stringify(products));document.getElementById("pname").value="";document.getElementById("pprice").value="";renderProducts()}
+function deleteProduct(id){products=products.filter(p=>p.id!==id);localStorage.setItem("veron_products",JSON.stringify(products));renderProducts()}
+function renderAdmin(){let el=document.getElementById("adminList");if(el)el.innerHTML=products.map(p=>`<div class="admin-item"><span>${safe(p.name)} — ${money(p.price)}</span><button onclick="deleteProduct(${p.id})">DELETE</button></div>`).join("")}
+renderProducts();
+</script>
+</body></html>
